@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: libmatekbd 1.27.1\n"
 "Report-Msgid-Bugs-To: https://github.com/mate-desktop/libmatekbd\n"
 "POT-Creation-Date: 2023-08-31 21:38+0200\n"
-"PO-Revision-Date: 2026-11-26 13:18+0000\n"
+"PO-Revision-Date: 2026-11-30 08:57+0000\n"
 "Last-Translator: Rihards Prieditis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <https://translate.fedoraproject.org/projects/mate-"
 "desktop/applications/libmatekbd/lv/>\n"
@@ -346,11 +346,11 @@ msgstr ""
 
 #: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:33
 msgid "modmap file list"
-msgstr "modmap failu saraksts"
+msgstr "modmap datņu saraksts"
 
 #: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:34
 msgid "A list of modmap files available in the $HOME directory."
-msgstr "$HOME mapē pieejamo modmap failu saraksts."
+msgstr "$HOME mapē pieejamo modmap datņu saraksts."
 
 #: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:38
 #: libmatekbd/org.mate.peripherals-keyboard-xkb.gschema.xml.in:39
