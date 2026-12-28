@@ -63,6 +63,7 @@ static gchar *settings_signal_names[] = {
 
 struct _MatekbdStatusPrivate {
 	gdouble angle;
+	guint reinit_idle;
 	gulong settings_signal_handlers[sizeof (settings_signal_names) /
 					sizeof (settings_signal_names[0])];
 };
@@ -639,14 +640,32 @@ matekbd_status_stop_listen (void)
 	     (GdkFilterFunc) matekbd_status_filter_x_evt, NULL);
 }
 
-static void
+static gboolean
+matekbd_status_reinit_ui_idle (gpointer data)
+{
+	MatekbdStatus *gki = data;
+
+	gki->priv->reinit_idle = 0;
+	matekbd_status_reinit_ui (gki);
+	return G_SOURCE_REMOVE;
+}
+
+static gboolean
 matekbd_status_size_changed (MatekbdStatus * gki, gint size)
 {
 	if (globals.current_height != size) {
 		globals.current_height = size;
 		globals.current_width = size * 3 / 2;
-		matekbd_status_reinit_ui (gki);
 	}
+
+	/* GTK emits size-changed while it allocates the tray window. A new
+	 * image set right now asks for a resize that GTK drops, and the icon
+	 * keeps its old width. Draw it once the allocation is over. */
+	if (gki->priv->reinit_idle == 0)
+		gki->priv->reinit_idle =
+		    g_idle_add (matekbd_status_reinit_ui_idle, gki);
+
+	return TRUE;
 }
 
 static void
@@ -729,6 +748,8 @@ matekbd_status_finalize (GObject * obj)
 	xkl_debug (100,
 		   "The instance of mate-kbd-status successfully finalized\n");
 
+	if (gki->priv->reinit_idle != 0)
+		g_source_remove (gki->priv->reinit_idle);
 	g_free (gki->priv);
 
 	G_OBJECT_CLASS (matekbd_status_parent_class)->finalize (obj);
